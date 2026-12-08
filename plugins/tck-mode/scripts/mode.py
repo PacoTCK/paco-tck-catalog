@@ -4,6 +4,7 @@ Escribir enabledPlugins no basta: un plugin que no está descargado no carga. Po
 elegido se instala con la CLI (scope project, que también lo activa en .claude/settings.json).
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -31,3 +32,16 @@ for arnes in ARNESES:
 ruta.parent.mkdir(exist_ok=True)
 ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"{ruta}: modo {modo}")
+
+# Activar el arnés implica querer el ciclo SDD: crea sdd/ ya, sin esperar a la próxima sesión.
+if modo == "code-factory" and not (Path.cwd() / "sdd").exists():
+    lista = json.loads(subprocess.run([shutil.which("claude") or "claude", "plugin", "list", "--json"],
+                                      capture_output=True, text=True).stdout or "[]")
+    ruta_plugin = next((e["installPath"] for e in lista if e["id"] == f"{modo}@{CATALOGO}"
+                        and Path(e.get("projectPath", "")).resolve() == Path.cwd().resolve()), None)
+    if ruta_plugin:
+        r = subprocess.run([sys.executable, str(Path(ruta_plugin) / "tools" / "harness.py"), "init", "--no-wiring"],
+                           capture_output=True, text=True, env={**os.environ, "HARNESS_HOME": ruta_plugin})
+        print(("sdd/ creado" if r.returncode == 0 else f"No se pudo crear sdd/: {(r.stdout + r.stderr).strip()}"))
+    else:
+        print("sdd/ se creará al abrir una sesión nueva")
