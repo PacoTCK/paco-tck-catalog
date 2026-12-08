@@ -1,6 +1,6 @@
 ---
-name: tck-mode
-description: Elige el arnés de desarrollo de la carpeta actual (code-factory, implementer-reviewer o ninguno) instalándolo a scope project (queda en enabledPlugins de su .claude/settings.json). Úsala cuando el usuario diga "/tck-mode code-factory", "en esta carpeta quiero el arnés SDD", "usa el arnés ligero aquí", "quita el arnés" o similar.
+name: set-mode
+description: Elige el arnés de desarrollo de la carpeta actual (code-factory, implementer-reviewer o ninguno) instalándolo a scope project (queda en enabledPlugins de su .claude/settings.json). Úsala cuando el usuario diga "/tck-mode:set-mode code-factory", "en esta carpeta quiero el arnés SDD", "usa el arnés ligero aquí", "quita el arnés" o similar.
 argument-hint: "code-factory | implementer-reviewer | ninguno"
 ---
 

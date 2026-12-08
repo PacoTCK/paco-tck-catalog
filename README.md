@@ -6,7 +6,7 @@ Catálogo de plugins de Claude Code de PacoTCK. Cada plugin vive en su propio re
 |---|---|---|
 | `jarvis` | Skills `claude-architect` y `eval-builder` con sus wikis | [PacoTCK/Jarvis](https://github.com/PacoTCK/Jarvis) (`brain/`) |
 | `code-factory` | Arnés SDD: ciclo de 7 fases, subagentes, gates y guard | [PacoTCK/data-eng-harness-v2](https://github.com/PacoTCK/data-eng-harness-v2) |
-| `tck-mode` | `/tck-mode code-factory \| implementer-reviewer \| ninguno`: elige el arnés de la carpeta actual | aquí (`plugins/tck-mode/`) |
+| `tck-mode` | `/tck-mode:set-mode code-factory \| implementer-reviewer \| ninguno`: elige el arnés de la carpeta actual | aquí (`plugins/tck-mode/`) |
 
 ## Instalar
 
@@ -16,6 +16,6 @@ Catálogo de plugins de Claude Code de PacoTCK. Cada plugin vive en su propio re
 /plugin install tck-mode@paco-tck-catalog
 ```
 
-Para tenerlos en todas las carpetas, instálalos con scope *user*. Los arneses no se instalan a mano: los activa `/tck-mode` en cada carpeta.
+Para tenerlos en todas las carpetas, instálalos con scope *user*. Los arneses no se instalan a mano: los activa `/tck-mode:set-mode` en cada carpeta.
 
 Instalar un plugin solo funciona si tienes acceso de lectura a su repo.
