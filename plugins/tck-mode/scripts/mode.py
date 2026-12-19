@@ -29,6 +29,11 @@ activos = datos.setdefault("enabledPlugins", {})
 for arnes in ARNESES:
     activos[f"{arnes}@{CATALOGO}"] = arnes == modo
 
+# Los marketplaces de terceros no se auto-actualizan por defecto: sin esto el arnés se queda en la versión instalada.
+mercado = datos.setdefault("extraKnownMarketplaces", {}).setdefault(
+    CATALOGO, {"source": {"source": "github", "repo": f"PacoTCK/{CATALOGO}"}})
+mercado["autoUpdate"] = True
+
 ruta.parent.mkdir(exist_ok=True)
 ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"{ruta}: modo {modo}")
